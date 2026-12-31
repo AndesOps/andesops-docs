@@ -38,6 +38,7 @@ that Terraform does not export. AndesOps raises the level, and you have to find 
 
 - If you are replacing a base resource, such as a network, it can be correct.
 - If it is one planned change, use an [exception](policies.md#accept-a-planned-change).
+- If a rule does not matter in one environment, [lower it there](policies.md#raise-or-lower-a-rule).
 - If the warning is not useful, [tell us](https://github.com/AndesOps/andesops/issues) which rule
   and why. Too many warnings are a defect.
 

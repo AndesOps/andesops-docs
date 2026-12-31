@@ -27,6 +27,18 @@ MEDIUM
 Decision: ADVISORY (nothing selected to block)
 ```
 
+## Know more about a rule
+
+Every reason ends with the number of its rule. Ask for it in the terminal; it works without
+internet:
+
+```bash
+andesops explain AO-AZURE-002
+```
+
+It says why the rule matters and what to check. `andesops explain`, without a number, lists them
+all. They are also [on a page](https://github.com/AndesOps/andesops/blob/main/docs/rules.md).
+
 ## The summary
 
 **Overall attention** is the highest level of the plan. **Changes** counts how many there are at
@@ -36,10 +48,27 @@ each level.
 | --- | --- | --- |
 | 🔴&nbsp;High | It can interrupt a service, lose data or open access | Stop and answer each check before approving |
 | 🟠&nbsp;Medium | It can affect something in use, or a protection | Review it and approve if it is expected |
-| 🟢&nbsp;Low | Usually expected: something new, tags, an update that nothing depends on | Read it quickly |
+| 🟢&nbsp;Low | Usually expected: something new, tags or descriptions, an update that nothing depends on | Read it quickly |
 
 The level is a priority, given by published rules. It is not a probability, and low does not mean
 safe.
+
+## Look first
+
+When six or more changes are high or medium, the review starts with its three main reasons:
+
+```text
+LOOK FIRST
+  1. Public network access is enabled [AO-AZURE-102]
+     azurerm_mssql_server.sql and 1 more change
+  2. A dangerous port opens to the internet [AO-AZURE-101]
+     azurerm_network_security_group.inline and 1 more change
+  3. A network loses addresses [AO-AZURE-109]
+     azurerm_virtual_network.net and 1 more change
+```
+
+What your team marked as critical goes first. The list of changes is below, so do not approve
+after reading only these three.
 
 ## Each change
 
@@ -67,6 +96,9 @@ its filter. Deleting the group itself is medium: nothing uses it any more.
 - **cannot be determined:** the plan does not say enough. AndesOps raises the level instead of
   assuming that all is well.
 - **resource #6:** names are hidden. Add `--include-addresses` to show them.
+
+- **Adjusted by "…":** the policy of your team
+  [changed the level](policies.md#raise-or-lower-a-rule) of that rule.
 
 ## The decision
 

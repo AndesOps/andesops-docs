@@ -60,6 +60,42 @@ types = ["azurerm_virtual_network*", "azurerm_subnet*", "azurerm_network_securit
 addresses = ["module.production.*"]
 ```
 
+## Raise or lower a rule
+
+The same warning does not matter equally everywhere. Here, access with passwords is low in
+development and high in production:
+
+```toml
+version = 1
+
+[[adjust]]
+name = "Development can use passwords"
+rules = ["AO-AZURE-106"]
+addresses = ["module.development.*"]
+attention = "low"
+reason = "It has no real data."
+
+[[adjust]]
+name = "Production uses identities"
+rules = ["AO-AZURE-106"]
+addresses = ["module.production.*"]
+attention = "high"
+reason = "A shared password does not say who used it."
+```
+
+- The review always says what was adjusted, by which rule of the policy, and the usual level.
+- `reason` is required.
+- If two adjustments apply to the same change, the highest level wins.
+- What is in `[[deny]]` is still blocked, and the warning about something critical cannot be
+  adjusted.
+
+> [!IMPORTANT]
+> With `fail_on = "high"`, lowering a rule can let a change pass. [Protect the
+> policy](#protect-the-policy).
+
+Use an adjustment for something that is always true in your team, and an exception, below, for one
+planned change.
+
 ## Accept a planned change
 
 `fail_on` would block this replacement. The exception lets it pass until a date, and only that
