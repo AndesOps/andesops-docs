@@ -47,8 +47,12 @@ When the evidence is missing and AndesOps can notice it, the level goes up.
 
 ## Which clouds
 
-The general rules work with any provider: replacement, deletion and dependents. Azure (`azurerm`)
-also has its own rules.
+| Provider | What AndesOps knows |
+| --- | --- |
+| Any | Replacement, deletion, updates and what depends on each resource |
+| Azure, `azurerm` | Also lost data, open ports, public access, encryption, copies, capacity and protections |
+| Azure, `azapi` | The same rules, when the type has an equivalent in `azurerm` |
+| Microsoft Entra ID, `azuread` (formerly Azure AD) | Also administrator roles, permissions of applications, conditional access and identities |
 
 ## OpenTofu
 
