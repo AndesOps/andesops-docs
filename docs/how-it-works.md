@@ -48,7 +48,21 @@ When the evidence is missing and AndesOps can notice it, the level goes up.
 ## Which clouds
 
 The general rules work with any provider: replacement, deletion and dependents. Azure (`azurerm`)
-also has its own rules. OpenTofu has a similar plan format, but we have not tested it.
+also has its own rules.
+
+## OpenTofu
+
+AndesOps gives the same review for OpenTofu and Terraform. Every change is tested with OpenTofu
+1.12 and 1.13, without a cloud provider.
+
+There is one difference. OpenTofu does not record whether a plan is complete, so you have to say
+that it made the plan, and that `-target` or `-exclude` did not limit it:
+
+```bash
+tofu plan -out=tfplan
+tofu show -json tfplan > plan.json
+andesops scan --plan plan.json --opentofu --format text --include-addresses
+```
 
 ## How is it different from other tools
 
