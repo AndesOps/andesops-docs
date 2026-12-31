@@ -54,7 +54,7 @@ The exact details live next to the code of the engine, so they always match it:
 
 ## About these guides
 
-They describe AndesOps `v0.1.0-alpha.5` and the action `v0.1.0-alpha.1`. The reviews and policies
+They describe AndesOps `v0.1.0-alpha.6` and the action `v0.1.0-alpha.2`. The reviews and policies
 shown here are checked against that version on every change.
 
 Something is wrong or hard to follow? [Open an issue](https://github.com/AndesOps/andesops-docs/issues),

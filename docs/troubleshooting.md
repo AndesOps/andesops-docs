@@ -21,6 +21,9 @@ The file does not exist or is not JSON. In GitHub Actions, check that `setup-ter
 Terraform did not finish the plan, or it contains something that AndesOps does not support yet.
 It is never counted as approved. Read the output of `terraform plan` first.
 
+If OpenTofu made the plan, add `--opentofu`, or `opentofu: 'true'` in the action. See
+[why](how-it-works.md#opentofu).
+
 ## `resource #6` instead of a name
 
 Names are hidden by default. Add `--include-addresses`, or `include-addresses: 'true'` in the
