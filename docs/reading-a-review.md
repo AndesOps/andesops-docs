@@ -34,9 +34,9 @@ each level.
 
 | Level | Meaning | What to do |
 | --- | --- | --- |
-| 🔴\&nbsp;High | It can interrupt a service, lose data or open access | Stop and answer each check before approving |
-| 🟠\&nbsp;Medium | It can affect something in use, or a protection | Review it and approve if it is expected |
-| 🟢\&nbsp;Low | Usually expected: something new, tags, an update that nothing depends on | Read it quickly |
+| 🔴&nbsp;High | It can interrupt a service, lose data or open access | Stop and answer each check before approving |
+| 🟠&nbsp;Medium | It can affect something in use, or a protection | Review it and approve if it is expected |
+| 🟢&nbsp;Low | Usually expected: something new, tags, an update that nothing depends on | Read it quickly |
 
 The level is a priority, given by published rules. It is not a probability, and low does not mean
 safe.
