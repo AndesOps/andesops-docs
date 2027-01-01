@@ -20,7 +20,7 @@ On Windows, activate it with `.venv\Scripts\activate`. AndesOps was tested on Li
 It comes from a real network, without any account data:
 
 ```bash
-curl -fsSLo plan.json https://raw.githubusercontent.com/AndesOps/andesops/v0.1.0-alpha.9/tests/fixtures/azurerm/rename.plan.json
+curl -fsSLo plan.json https://raw.githubusercontent.com/AndesOps/andesops/v0.1.0-alpha.10/tests/fixtures/azurerm/rename.plan.json
 ```
 
 Someone changed one word: the name of a virtual network.

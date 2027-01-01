@@ -11,6 +11,11 @@ terraform show -json tfplan > plan.json
 
 `terraform plan -json` writes something else: the log of the plan.
 
+## My Terraform is older than 1.8
+
+Its plans do not say whether they are complete, so the exit code is 3. If you did not use `-target`,
+add `--opentofu`, which also works for those versions.
+
 ## `Unable to read or parse the plan`
 
 The file does not exist or is not JSON. In GitHub Actions, check that `setup-terraform` uses

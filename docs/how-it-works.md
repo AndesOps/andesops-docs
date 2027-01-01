@@ -25,7 +25,8 @@ give the same review, and every reason has the number of its rule, so anyone can
 ## What happens with your data
 
 - Everything runs on your computer or your pipeline. AndesOps has no server.
-- It reads one file. It has no access to your cloud and needs no credentials.
+- It reads the files that you give it. A review has no access to your cloud and needs no credentials.
+- Only `andesops inventory --save` asks Azure, with your own session of the Azure CLI, and only reads.
 - Reports never contain the values of your resources. They say that SSH opens to the internet,
   not from which address.
 - The names of your resources appear only if you ask for them.
@@ -37,8 +38,8 @@ and to write the comment.
 
 | It does not see | Example |
 | --- | --- |
-| What is not in the plan | A resource created by hand, or by another Terraform project |
-| How a service is used | Whether anyone connects to that database today |
+| What is not in the plan | A resource of another team. In Azure, an [inventory](azure-inventory.md) shows who uses what you delete |
+| How a service is used | Whether anyone connects to that database today, or with which password |
 | Whether a rule is correct | That port 8443 should have been 443 |
 | Some references | Those inside `dynamic` blocks or `replace_triggered_by`, which Terraform does not include |
 | The future | It does not predict outages |
