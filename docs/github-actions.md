@@ -30,7 +30,7 @@ jobs:
           terraform init -input=false
           terraform plan -input=false -out="$RUNNER_TEMP/tfplan"
           terraform show -json "$RUNNER_TEMP/tfplan" > "$RUNNER_TEMP/plan.json"
-      - uses: AndesOps/andesops-action@v0.1.0-alpha.3
+      - uses: AndesOps/andesops-action@v0.1.0-alpha.4
         with:
           plan: ${{ runner.temp }}/plan.json
           include-addresses: 'true'
@@ -61,7 +61,7 @@ make the job a required check in the rules of the branch.
 Give each review a name, so that each one has its own comment:
 
 ```yaml
-      - uses: AndesOps/andesops-action@v0.1.0-alpha.3
+      - uses: AndesOps/andesops-action@v0.1.0-alpha.4
         with:
           plan: ${{ runner.temp }}/prod.json
           name: prod
