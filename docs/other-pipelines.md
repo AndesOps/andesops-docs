@@ -6,18 +6,15 @@ script. We have tested it only in GitHub Actions; the steps are the same.
 ```bash
 set -euo pipefail
 
-version=v0.1.0-alpha.8
-wheel=andesops-0.1.0a8-py3-none-any.whl
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# Download AndesOps and check that it is the published file.
-url="https://github.com/AndesOps/andesops/releases/download/$version"
-curl -fsSLo "$work/SHA256SUMS" "$url/SHA256SUMS"
-curl -fsSLo "$work/$wheel" "$url/$wheel"
-(cd "$work" && sha256sum --strict --ignore-missing --check SHA256SUMS)
+# Install an exact version. With its hash, pip rejects any other file.
+cat > "$work/requirements.txt" <<'EOF'
+andesops==0.1.0a9 --hash=sha256:5c782b29383efd9ad19587b44ebcd35c1553bf728d8b4341dc48fbb6d10a4fb9
+EOF
 python3 -m venv "$work/venv"
-"$work/venv/bin/pip" install --no-index --no-deps "$work/$wheel"
+"$work/venv/bin/pip" install --only-binary :all: --require-hashes -r "$work/requirements.txt"
 
 # Plan and review.
 terraform init -input=false
@@ -26,6 +23,8 @@ terraform show -json "$work/tfplan" > "$work/plan.json"
 "$work/venv/bin/andesops" scan --plan "$work/plan.json" --format text --include-addresses
 ```
 
+A new version can have more rules, so update the version and its hash on purpose. The hash of the
+`.whl` file is in the `SHA256SUMS` of each [release](https://github.com/AndesOps/andesops/releases).
 
 ## Block
 
