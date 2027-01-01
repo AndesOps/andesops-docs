@@ -60,3 +60,8 @@ shown here are checked against that version on every change.
 
 Something is wrong or hard to follow? [Open an issue](https://github.com/AndesOps/andesops-docs/issues),
 in English or Spanish.
+
+## License
+
+[Apache License 2.0](LICENSE). You can use, change and share it, also in a company, if you keep
+the notices. It comes without warranty.
