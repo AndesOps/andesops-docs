@@ -6,8 +6,8 @@ script. We have tested it only in GitHub Actions; the steps are the same.
 ```bash
 set -euo pipefail
 
-version=v0.1.0-alpha.7
-wheel=andesops-0.1.0a7-py3-none-any.whl
+version=v0.1.0-alpha.8
+wheel=andesops-0.1.0a8-py3-none-any.whl
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 

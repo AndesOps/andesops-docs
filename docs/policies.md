@@ -7,7 +7,26 @@ critical, what must never happen in a pipeline and which exceptions are accepted
 andesops scan --plan plan.json --policy andesops.toml --format text --include-addresses
 ```
 
-The recipes below are complete files. Copy the one that is closest to what you need.
+## Create the first one
+
+Answer three questions and AndesOps writes the file:
+
+```bash
+andesops init
+```
+
+| Question | A good first answer |
+| --- | --- |
+| What must not fail? | Your production module, such as `module.production`. Write it as it appears in the plan |
+| Always stop a pipeline that deletes or replaces an Azure database, storage account or key vault? | `y`, if people do that by hand in your team |
+| When should other changes stop the pipeline? | `1`, never. Read some reviews before blocking |
+
+It never changes a file that already exists. Use `--output` to choose another name.
+
+Save the file in the repository of your Terraform configuration. AndesOps does not look for it: say
+where it is with `--policy`. Without a policy, AndesOps uses its usual rules and only informs.
+
+The recipes below are complete files too. Copy the one that is closest to what you need.
 
 ## Mark what is critical, without blocking
 

@@ -10,7 +10,7 @@ an Azure account.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install https://github.com/AndesOps/andesops/releases/download/v0.1.0-alpha.7/andesops-0.1.0a7-py3-none-any.whl
+pip install https://github.com/AndesOps/andesops/releases/download/v0.1.0-alpha.8/andesops-0.1.0a8-py3-none-any.whl
 ```
 
 On Windows, activate it with `.venv\Scripts\activate`. AndesOps was tested on Linux and macOS.
@@ -20,7 +20,7 @@ On Windows, activate it with `.venv\Scripts\activate`. AndesOps was tested on Li
 It comes from a real network, without any account data:
 
 ```bash
-curl -fsSLo plan.json https://raw.githubusercontent.com/AndesOps/andesops/v0.1.0-alpha.7/tests/fixtures/azurerm/rename.plan.json
+curl -fsSLo plan.json https://raw.githubusercontent.com/AndesOps/andesops/v0.1.0-alpha.8/tests/fixtures/azurerm/rename.plan.json
 ```
 
 Someone changed one word: the name of a virtual network.
@@ -84,6 +84,6 @@ anything.
 ## Next steps
 
 - Put the review [in your pull requests](github-actions.md).
-- Say what is [critical for your team](policies.md).
+- Say what is [critical for your team](policies.md): `andesops init` asks you three questions.
 - Was a warning wrong, missing or noisy? [Tell us](https://github.com/AndesOps/andesops/issues),
   with a synthetic example. It is what helps the project most.
