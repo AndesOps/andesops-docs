@@ -26,6 +26,7 @@ the first review to a pipeline with the rules of your team.
 | See reviews in Azure Repos | [Azure DevOps](docs/azure-devops.md) | 20 minutes |
 | Use another CI system | [Other pipelines](docs/other-pipelines.md) | 10 minutes |
 | Block some changes and mark what is critical | [Policies](docs/policies.md) | 10 minutes |
+| Know who uses in Azure what I am going to delete | [Azure inventory](docs/azure-inventory.md) | 5 minutes |
 | Know how it decides, and what it cannot see | [How it works](docs/how-it-works.md) | 5 minutes |
 | Solve a problem | [Troubleshooting](docs/troubleshooting.md) | |
 
@@ -55,7 +56,7 @@ The exact details live next to the code of the engine, so they always match it:
 
 ## About these guides
 
-They describe AndesOps `v0.1.0-alpha.9` and the action `v0.1.0-alpha.4`. The reviews and policies
+They describe AndesOps `v0.1.0-alpha.10` and the action `v0.1.0-alpha.4`. The reviews and policies
 shown here are checked against that version on every change.
 
 Something is wrong or hard to follow? [Open an issue](https://github.com/AndesOps/andesops-docs/issues),

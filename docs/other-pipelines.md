@@ -1,7 +1,8 @@
 # Other pipelines
 
 AndesOps is a command, so any system that runs Python 3.12 can use it: GitLab CI, Jenkins or a
-script. We have tested it only in GitHub Actions; the steps are the same.
+script. We have tested it in GitHub Actions and [Azure Pipelines](azure-devops.md#without-connecting-github);
+the steps are the same.
 
 ```bash
 set -euo pipefail
@@ -11,7 +12,7 @@ trap 'rm -rf "$work"' EXIT
 
 # Install an exact version. With its hash, pip rejects any other file.
 cat > "$work/requirements.txt" <<'EOF'
-andesops==0.1.0a9 --hash=sha256:5c782b29383efd9ad19587b44ebcd35c1553bf728d8b4341dc48fbb6d10a4fb9
+andesops==0.1.0a10 --hash=sha256:bbb767ecb6fe66fa2fe995cf217641ffe5890d08ab43fc064d5305e476c865f1
 EOF
 python3 -m venv "$work/venv"
 "$work/venv/bin/pip" install --only-binary :all: --require-hashes -r "$work/requirements.txt"
